@@ -22,3 +22,30 @@ const TBILISI_FRAMES = [
   {rect:[845,1099,137,37],en:'You’re late.',ru:'Ты опоздал.',paper:'#f5e8c9',font:22,curve:8}
  ]}
 ];
+
+// Page 2. Same chapter; the source artwork is unchanged.
+TBILISI_FRAMES.push(
+ {image:'tbilisi-2.png',sourceWidth:1024,crop:[6,6,502,503],alt:'В дверях Алекс спрашивает своего двойника, кто он такой.',captions:[
+  {rect:[134,46,165,40],en:'Who are you?',ru:'Кто ты?',paper:'#f5e7c8',font:24,curve:8},
+  {rect:[276,303,165,66],en:'You. Just not your version.',ru:'Ты. Только из другой реальности.',paper:'#f5e7c8',font:19,curve:11}
+ ]},
+ {image:'tbilisi-2.png',sourceWidth:1024,crop:[517,6,501,503],alt:'Двойник показывает Алексу фотографию своей дочери Евы.',captions:[
+  {rect:[697,53,168,67],en:'This is my daughter, Eva.',ru:'Это моя дочь, Ева.',paper:'#f5e6c6',font:24,curve:10}
+ ]},
+ {image:'tbilisi-2.png',sourceWidth:1024,crop:[6,517,502,502],alt:'На фотографии двойник улыбается, обнимая свою дочь Еву.',captions:[
+  {rect:[33,544,234,84],en:'Three days ago, she disappeared.',ru:'Три дня назад она исчезла.',paper:'#f5e7c6',font:25}
+ ]},
+ {image:'tbilisi-2.png',sourceWidth:1024,crop:[517,517,501,502],alt:'Двое мужчин разговаривают, сидя в гостиной.',captions:[
+  {rect:[575,562,149,72],en:'Did you call the police?',ru:'Ты обращался в полицию?',paper:'#f5e6c6',font:21,curve:12},
+  {rect:[814,546,160,99],en:'They said I had never been a father.',ru:'Они сказали, что я никогда не был отцом.',paper:'#f5e6c7',font:21,curve:19}
+ ]},
+ {image:'tbilisi-2.png',sourceWidth:1024,crop:[6,1027,502,503],alt:'Алекс показывает телефон двойнику и говорит о предупреждении.',captions:[
+  {rect:[76,1067,158,66],en:'You sent me a warning.',ru:'Ты прислал мне предупреждение.',paper:'#f5e7c8',font:19,curve:11},
+  {rect:[282,1108,121,91],en:'I didn’t send that message.',ru:'Я не отправлял это сообщение.',paper:'#f5e7c8',font:19,curve:14}
+ ]},
+ {image:'tbilisi-2.png',sourceWidth:1024,crop:[517,1027,501,503],alt:'Алексу приходит новое загадочное сообщение с его собственного номера.',captions:[
+  {rect:[614,1096,62,19],en:'11:47 PM',ru:'23:47',paper:'#243b4a',ink:'#fff',font:13,rotate:6},
+  {rect:[654,1162,116,27],en:'My number',ru:'Мой номер',paper:'#283e4e',ink:'#fff',font:16,rotate:6},
+  {rect:[603,1226,201,118],en:'Ask him what happened to Eva’s mother.',ru:'Спроси его, что случилось с мамой Евы.',paper:'#bdc7d2',font:23,rotate:6,curve:9}
+ ]}
+);
