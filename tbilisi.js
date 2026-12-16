@@ -31,7 +31,7 @@ for (const [i,f] of TBILISI_FRAMES.entries()){
     const span=document.createElement('span');span.textContent=b.ru;btn.append(span);
     btn.addEventListener('click',()=>{
       const on=btn.getAttribute('aria-pressed')!=='true';btn.setAttribute('aria-pressed',String(on));btn.lang=on?'ru':'en';btn.setAttribute('aria-label',on?b.ru:b.en);
-      selected=b;byId('adultSpeak').disabled=false;
+      selected=b;current=i;update();byId('adultSpeak').disabled=false;
     });card.append(btn);
   }
   frameHost.append(card);
@@ -40,7 +40,7 @@ byId('adultHints').onclick=()=>{hints=!hints;frameHost.classList.toggle('show-hi
 byId('adultPrev').onclick=()=>go(current-1);
 byId('adultNext').onclick=()=>go(current+1);
 byId('adultSpeak').onclick=()=>{if(!selected)return;if(!('speechSynthesis' in window)){alert('Озвучивание недоступно в этом браузере.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(selected.en);u.lang='en-US';u.rate=.86;speechSynthesis.speak(u)};
-window.addEventListener('scroll',()=>{if(restoring)return;let index=0;for(const el of frameHost.children){if(el.getBoundingClientRect().top<=Math.min(100,innerHeight*.2))index=Number(el.dataset.index);else break}if(index!==current){current=index;update()}},{passive:true});
+window.addEventListener('scroll',()=>{if(restoring)return;let index=current,maxVisible=0;const bottom=innerHeight-byId('adultNav').offsetHeight;for(const el of frameHost.children){const r=el.getBoundingClientRect();const visible=Math.max(0,Math.min(r.bottom,bottom)-Math.max(r.top,0));if(visible>maxVisible){maxVisible=visible;index=Number(el.dataset.index)}}if(index!==current){current=index;update()}},{passive:true});
 update();
 if(current>0)requestAnimationFrame(()=>go(current));
 if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
