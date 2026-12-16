@@ -1,17 +1,24 @@
 # Emerald Comic Club
 
+**[Read the comic online](https://yurytatsenka.github.io/emerald-comic-club/)**
+
 An interactive illustrated English–Russian comic reader for children.
 
-**[Read the comic online](https://yurytatsenka.github.io/emerald-comic-club/)**
+- Phone: a vertical, full-width sequence of original comic frames.
+- Desktop: the original comic page with zoom and an optional frame mode.
+- Tap each caption or speech bubble to switch between English and Russian, and use Listen to play the last selected English line.
+- Reading position is saved locally on each device. No account is required.
+- Installable PWA; after one successful online visit the reader and both chapters are cached for offline use. Speech synthesis may require support from the device.
 
 ## Run locally
 
-Open `index.html` in a modern browser. No build step or server is needed. Illustrations and translations are embedded in the HTML.
+Use a static server in the repository directory (for example, `python3 -m http.server 8000`) and open `http://localhost:8000`. No build step is required. On GitHub Pages, deployments run automatically from `main`.
 
-## How to read
+## Source layout
 
-- Tap an English speech bubble or caption to show its Russian translation directly on the comic page; tap it again to restore the English text.
-- Use the zoom controls for small screens and switch between the two chapters.
-- The Listen button speaks the last selected line in English using the browser's speech synthesis.
+- `index.html`, `style.css`, `app.js`: reader UI and interactions.
+- `chapters.js`: all 30 bilingual text pairs, source-image text areas and mobile frame coordinates.
+- `chapter-1.png`, `chapter-2.png`: unmodified original 1536 × 1024 comic art.
+- `manifest.webmanifest`, `sw.js`, app icons: PWA installation and offline support.
 
-The original illustrations and all 30 embedded English–Russian text pairs are preserved.
+On iPhone, open the site in Safari, choose Share, then Add to Home Screen. When using offline, open the app at least once online first.
