@@ -49,3 +49,8 @@ body.frames-mode .foot button{font-size:14px}
  .frame-nav{border-radius:12px 12px 0 0}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.series-nav{display:flex;align-items:center;gap:6px;margin:0 0 20px;border-bottom:1px solid #324958;padding-bottom:10px;overflow:auto}
+.series-nav a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap;padding:10px 12px;border-radius:8px}
+.series-nav a[aria-current="page"]{color:var(--gold);background:#162d3b}
+.series-nav a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}

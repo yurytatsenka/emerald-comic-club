@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111b24">
+<title>The Tbilisi Paradox · Comic Club</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="stylesheet" href="./style.css">
+<style>
+body{--bg:#101820;--panel:#1b2832;--gold:#edc98b;--ink:#eee8db;--muted:#aeb8ba;background:radial-gradient(ellipse at 50% -20%,#273e47,#101820 70%)}
+header,main{max-width:740px}
+header{padding-bottom:16px}
+.series-title{font-family:Georgia,serif;font-size:clamp(32px,7vw,52px);letter-spacing:-.035em;font-weight:500;line-height:1.02;margin:16px 0 10px}
+.series-sub{font:italic 16px Georgia,serif}
+.chapter-title{font:600 17px Georgia,serif;margin:0 0 12px}
+#adultFrames{display:grid;gap:16px;padding-bottom:30px}
+.adult-frame{position:relative;isolation:isolate;overflow:hidden;border-radius:5px;background:#182b31;box-shadow:0 0 0 1px #53636a;scroll-margin-top:16px;container-type:inline-size}
+.adult-art{position:absolute;display:block;max-width:none;height:auto;pointer-events:none;user-select:none}
+.caption-toggle{position:absolute;display:flex;align-items:center;justify-content:center;min-height:0;border:0;border-radius:0;padding:0;background:transparent;color:#221c18;line-height:1.1;touch-action:manipulation}
+.caption-toggle span{display:none;padding:3%;font-family:Georgia,serif;font-weight:600;text-align:center;font-size:var(--caption-font);line-height:1.05}
+.caption-toggle[aria-pressed=true]{background:var(--caption-paper,#f5e9ce)}
+.caption-toggle[aria-pressed=true] span{display:block}
+.caption-toggle:hover{outline:2px solid #edc98b;outline-offset:1px}
+.show-hints .caption-toggle{outline:2px dashed #edc98b;outline-offset:2px}
+.adult-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0}
+.adult-controls button{font-size:13px;min-height:40px}
+#adultNav{width:min(100%,740px)}
+#adultNav button{font-size:22px}
+#adultNav #adultSpeak{font-size:17px}
+#adultProgress{height:100%;background:var(--gold)}
+.reading-end{text-align:center;color:var(--muted);border-top:1px solid #35454d;padding:18px 0;margin-top:0;letter-spacing:.1em;font:italic 16px Georgia,serif}
+main{padding-bottom:100px;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+@media(max-width:760px){header,main{max-width:540px}header{padding-bottom:10px}.series-nav{margin-bottom:12px}.series-title{margin-top:12px}.chapter-title{font-size:16px}}
+</style>
+<script defer src="./tbilisi-content.js"></script>
+<script defer src="./tbilisi.js"></script>
+</head>
+<body>
+<header>
+<nav class="series-nav" aria-label="Серия комиксов"><a href="./">Emerald Keeper</a><a href="./tbilisi.html" aria-current="page">Tbilisi Paradox</a></nav>
+<small>Графический роман · английский B1–B2</small>
+<h1 class="series-title">The Tbilisi Paradox</h1>
+<p class="series-sub">Тбилисский парадокс</p>
+<p>Нажми на надпись в кадре, чтобы переключить язык.</p>
+</header>
+<main>
+<h2 class="chapter-title">Chapter 1 · The Door That Wasn't There</h2>
+<div class="adult-controls"><span id="adultStatus" class="sub"></span><button id="adultHints" aria-pressed="false">Подсветить текст</button></div>
+<div id="adultFrames"></div>
+<p class="reading-end">To be continued…</p>
+</main>
+<div id="adultNav" class="frame-nav">
+<button id="adultPrev" aria-label="Предыдущий кадр">‹</button>
+<div class="progress"><strong id="adultCounter"></strong><div class="progress-track"><div id="adultProgress"></div></div></div>
+<button id="adultSpeak" disabled aria-label="Озвучить английский текст">🔊</button>
+<button id="adultNext" aria-label="Следующий кадр">›</button>
+</div>
+</body>
+</html>

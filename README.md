@@ -22,3 +22,6 @@ Use a static server in the repository directory (for example, `python3 -m http.s
 - `manifest.webmanifest`, `sw.js`, app icons: PWA installation and offline support.
 
 On iPhone, open the site in Safari, choose Share, then Add to Home Screen. When using offline, open the app at least once online first.
+
+## Adult graphic novel — The Tbilisi Paradox
+Open `tbilisi.html` from the series navigation. The first illustrated page is stored unmodified in `tbilisi-1.png` and presented as six responsive frames. `tbilisi-content.js` contains crop coordinates and bilingual captions; append new entries for future frames. Tapping a caption toggles English/Russian, and the speaker button reads the original English. Reading position is independent from the children's series.
