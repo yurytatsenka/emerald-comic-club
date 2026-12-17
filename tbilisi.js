@@ -31,7 +31,7 @@ for (const [i,f] of TBILISI_FRAMES.entries()){
     const span=document.createElement('span');span.textContent=b.ru;btn.append(span);
     btn.addEventListener('click',()=>{
       const on=btn.getAttribute('aria-pressed')!=='true';btn.setAttribute('aria-pressed',String(on));btn.lang=on?'ru':'en';btn.setAttribute('aria-label',on?b.ru:b.en);
-      selected=b;current=i;update();byId('adultSpeak').disabled=false;
+      selected=b;current=i;update();byId('adultSpeak').disabled=false;byId('adultWords').disabled=false;
     });card.append(btn);
   }
   frameHost.append(card);

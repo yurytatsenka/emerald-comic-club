@@ -1,5 +1,5 @@
-const CACHE = 'emerald-comic-v6';
-const FILES = ['./','./index.html','./style.css','./chapters.js','./app.js','./chapter-1.png','./chapter-2.png','./manifest.webmanifest','./icon-192.png','./icon-512.png','./tbilisi.html','./tbilisi.js','./tbilisi-content.js?v=2','./tbilisi-1.png','./tbilisi-2.png'];
+const CACHE = 'emerald-comic-v7';
+const FILES = ['./','./index.html','./style.css','./chapters.js','./app.js','./chapter-1.png','./chapter-2.png','./manifest.webmanifest','./icon-192.png','./icon-512.png','./tbilisi.html','./tbilisi.js?v=3','./tbilisi-content.js?v=3','./tbilisi-vocab.js?v=3','./tbilisi-1.png','./tbilisi-2.png','./tbilisi-3.png'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting()));
 });

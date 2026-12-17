@@ -33,29 +33,56 @@ header{padding-bottom:16px}
 .reading-end{text-align:center;color:var(--muted);border-top:1px solid #35454d;padding:18px 0;margin-top:0;letter-spacing:.1em;font:italic 16px Georgia,serif}
 main{padding-bottom:100px;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 @media(max-width:760px){header,main{max-width:540px}header{padding-bottom:10px}.series-nav{margin-bottom:12px}.series-title{margin-top:12px}.chapter-title{font-size:16px}}
+
+.adult-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+#vocabCount{font-size:11px;color:var(--gold);margin-left:3px}
+#adultNav #adultWords{font-size:16px;font-weight:700;letter-spacing:-.07em;padding:7px 9px}
+#vocabDialog{color:var(--ink);background:#182630;border:1px solid #53636a;border-radius:18px;width:min(92vw,520px);padding:18px;max-height:min(80dvh,720px);box-shadow:0 24px 70px #0009;overflow:auto}
+#vocabDialog::backdrop{background:#050d15b8;backdrop-filter:blur(4px)}
+.vocab-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.vocab-head strong{font:600 25px Georgia,serif}
+#vocabClose{min-width:44px;font-size:23px;padding:5px 10px}
+.vocab-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 14px}
+.vocab-tabs button{font-size:14px;min-height:42px}
+.vocab-tabs button[aria-pressed=true]{background:var(--gold);color:#182630;font-weight:700}
+.vocab-phrase{font:600 17px Georgia,serif;border-left:3px solid var(--gold);padding:3px 0 3px 11px;margin:14px 0;color:var(--ink)}
+.vocab-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:7px;border-top:1px solid #35454d;padding:12px 0}
+.vocab-row strong{display:block;color:var(--ink);font-size:16px}
+.vocab-row small{display:block;color:var(--muted);text-transform:none;font-size:13px;line-height:1.3;font-weight:400;letter-spacing:0;margin-top:4px}
+.vocab-row button{min-width:43px;min-height:43px;padding:6px 9px;font-size:16px}
+.vocab-row button.is-saved{color:var(--gold);border-color:var(--gold)}
+.vocab-empty{color:var(--muted);line-height:1.5;padding:16px 0}
+@media(max-width:760px){#vocabDialog{position:fixed;margin:auto 0 0;bottom:0;width:100%;max-width:none;border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));max-height:80dvh}.adult-controls{align-items:flex-start}.adult-controls button{min-height:40px;line-height:1.1;padding:8px}.adult-actions{gap:5px}#adultNav{gap:5px}#adultNav button{min-width:41px;padding:6px 9px}.progress strong{font-size:12px}}
 </style>
-<script defer src="./tbilisi-content.js?v=2"></script>
-<script defer src="./tbilisi.js"></script>
+<script defer src="./tbilisi-content.js?v=3"></script>
+<script defer src="./tbilisi.js?v=3"></script>
+<script defer src="./tbilisi-vocab.js?v=3"></script>
 </head>
 <body>
 <header>
 <nav class="series-nav" aria-label="Серия комиксов"><a href="./">Emerald Keeper</a><a href="./tbilisi.html" aria-current="page">Tbilisi Paradox</a></nav>
-<small>Графический роман · английский B1–B2</small>
+<small>Графический роман · английский B2–C1</small>
 <h1 class="series-title">The Tbilisi Paradox</h1>
 <p class="series-sub">Тбилисский парадокс</p>
-<p>Нажми на надпись в кадре, чтобы переключить язык.</p>
+<p>Нажми на реплику для перевода. Выбери Aa, чтобы разобрать выражения.</p>
 </header>
 <main>
 <h2 class="chapter-title">Chapter 1 · The Door That Wasn't There</h2>
-<div class="adult-controls"><span id="adultStatus" class="sub"></span><button id="adultHints" aria-pressed="false">Подсветить текст</button></div>
+<div class="adult-controls"><span id="adultStatus" class="sub"></span><div class="adult-actions"><button id="openDictionary">Мой словарь <span id="vocabCount" aria-label="Слов сохранено">0</span></button><button id="adultHints" aria-pressed="false" aria-label="Подсветить текст">Подсветить</button></div></div>
 <div id="adultFrames"></div>
 <p class="reading-end">To be continued…</p>
 </main>
 <div id="adultNav" class="frame-nav">
 <button id="adultPrev" aria-label="Предыдущий кадр">‹</button>
 <div class="progress"><strong id="adultCounter"></strong><div class="progress-track"><div id="adultProgress"></div></div></div>
+<button id="adultWords" disabled aria-label="Слова выбранной реплики">Aa</button>
 <button id="adultSpeak" disabled aria-label="Озвучить английский текст">🔊</button>
 <button id="adultNext" aria-label="Следующий кадр">›</button>
 </div>
+<dialog id="vocabDialog" aria-labelledby="vocabTitle">
+<div class="vocab-head"><strong id="vocabTitle">Словарь</strong><button id="vocabClose" aria-label="Закрыть словарь">×</button></div>
+<div class="vocab-tabs" role="group" aria-label="Режим словаря"><button id="vocabPhraseTab" aria-pressed="true">Из реплики</button><button id="vocabSavedTab" aria-pressed="false">Сохранённые</button></div>
+<div id="vocabBody"></div>
+</dialog>
 </body>
 </html>
