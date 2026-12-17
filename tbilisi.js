@@ -18,6 +18,32 @@ function go(index){
   frameHost.children[current]?.scrollIntoView({block:'start',behavior:'auto'});
   requestAnimationFrame(()=>{restoring=false});
 }
+// The original English artwork remains unchanged. Fit localized text to its
+// measured caption region (including mobile Safari's different font metrics).
+function fitCaption(btn){
+  if(btn.getAttribute('aria-pressed')!=='true')return;
+  const span=btn.querySelector('span');
+  if(!span||!btn.clientWidth||!btn.clientHeight)return;
+  let font=Number(btn.dataset.sourceFont)*btn.clientWidth/Number(btn.dataset.sourceRectWidth);
+  const min=Math.max(6,font*.55);
+  span.style.whiteSpace=btn.dataset.singleLine==='true'?'nowrap':'normal';
+  // Reset before each measurement so rotation/resizing cannot leave a tiny font.
+  span.style.fontSize=font+'px';
+  while(font>min&&(span.scrollWidth>btn.clientWidth+0.5||span.offsetHeight>btn.clientHeight+0.5)){
+    font=Math.max(min,font-.35);span.style.fontSize=font+'px';
+  }
+}
+function refitCaptions(){for(const el of frameHost.querySelectorAll('.caption-toggle[aria-pressed="true"]'))fitCaption(el)}
+let refitQueued=false;
+function queueRefit(){
+  if(refitQueued)return;refitQueued=true;
+  requestAnimationFrame(()=>{refitQueued=false;refitCaptions()});
+}
+// Only keyboard navigation retains a focus indicator; touch must not leave an outline.
+document.addEventListener('keydown',e=>{if(e.key==='Tab')document.documentElement.classList.add('keyboard-nav')});
+document.addEventListener('pointerdown',()=>document.documentElement.classList.remove('keyboard-nav'),{passive:true});
+window.addEventListener('resize',queueRefit,{passive:true});
+if('ResizeObserver'in window)new ResizeObserver(queueRefit).observe(frameHost);
 for (const [i,f] of TBILISI_FRAMES.entries()){
   const [x,y,w,h]=f.crop, card=document.createElement('article');
   card.className='adult-frame';card.style.aspectRatio=w+' / '+h;card.setAttribute('aria-label','Кадр '+(i+1));card.dataset.index=i;
@@ -26,11 +52,12 @@ for (const [i,f] of TBILISI_FRAMES.entries()){
   card.append(img);
   for(const b of f.captions){
     const [bx,by,bw,bh]=b.rect, btn=document.createElement('button');
-    btn.className='caption-toggle';btn.type='button';btn.lang='en';btn.setAttribute('aria-label',b.en);btn.setAttribute('aria-pressed','false');
+    btn.className='caption-toggle';btn.type='button';btn.lang='en';btn.dataset.sourceFont=b.font||16;btn.dataset.sourceRectWidth=bw;btn.dataset.singleLine=String(b.singleLine||b.ru.length<=15);btn.dataset.face=b.face||'serif';btn.dataset.italic=String(Boolean(b.italic));btn.setAttribute('aria-label',b.en);btn.setAttribute('aria-pressed','false');
     btn.style.cssText='left:'+((bx-x)/w*100)+'%;top:'+((by-y)/h*100)+'%;width:'+(bw/w*100)+'%;height:'+(bh/h*100)+'%;--caption-paper:'+(b.paper||'#f5e9ce')+';color:'+(b.ink||'#221c18')+';transform:rotate('+(b.rotate||0)+'deg);border-radius:'+((b.curve||0)/w*100)+'cqw;--caption-font:'+((b.font||16)/w*100)+'cqw';
     const span=document.createElement('span');span.textContent=b.ru;btn.append(span);
     btn.addEventListener('click',()=>{
       const on=btn.getAttribute('aria-pressed')!=='true';btn.setAttribute('aria-pressed',String(on));btn.lang=on?'ru':'en';btn.setAttribute('aria-label',on?b.ru:b.en);
+      if(on)fitCaption(btn);
       selected=b;current=i;update();byId('adultSpeak').disabled=false;byId('adultWords').disabled=false;
     });card.append(btn);
   }
