@@ -2,6 +2,14 @@
 // A deliberately curated context glossary; English and Russian are stored locally.
 (() => {
  const entries = [
+ ['be going to','собираться что-либо сделать','going to'],
+ ['marry','жениться на / выйти замуж за','marry'],
+ ['say yes','согласиться (на предложение)','said yes'],
+ ['same problem','та же проблема','same problem'],
+ ['turn out to be','оказываться','turns out to be'],
+ ['relax','успокойся; расслабься','relax'],
+ ['real father','настоящий отец','real father'],
+ ['honey','дорогой / дорогая','honey'],
  ['steal','красть','stole'],
  ['cape','плащ','cape'],
  ['return it','вернуть это','return it'],

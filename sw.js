@@ -1,5 +1,5 @@
-const CACHE = 'emerald-comic-v10';
-const FILES = ['./','./index.html','./style.css','./chapters.js','./app.js','./chapter-1.png','./chapter-2.png','./manifest.webmanifest','./icon-192.png','./icon-512.png','./tbilisi.html','./tbilisi.js?v=4','./tbilisi-content.js?v=4','./tbilisi-vocab.js?v=4','./tbilisi-1.png','./tbilisi-2.png','./tbilisi-3.png','./super-ordinary.html','./super-ordinary.js?v=2','./super-episodes.js?v=1','./comic-vocab.js?v=2','./comic-vocab.js?v=1','./super-01.webp','./super-02.webp'];
+const CACHE = 'emerald-comic-v11';
+const FILES = ['./','./index.html','./style.css','./chapters.js','./app.js','./chapter-1.png','./chapter-2.png','./manifest.webmanifest','./icon-192.png','./icon-512.png','./tbilisi.html','./tbilisi.js?v=4','./tbilisi-content.js?v=4','./tbilisi-vocab.js?v=4','./tbilisi-1.png','./tbilisi-2.png','./tbilisi-3.png','./super-ordinary.html','./super-ordinary.js?v=2','./super-episodes.js?v=1','./comic-vocab.js?v=2','./comic-vocab.js?v=1','./super-01.webp','./super-02.webp','./daily-comics.html','./daily-episodes.js?v=1','./daily-01.webp','./super-ordinary.js?v=3','./comic-vocab.js?v=3'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting()));
 });

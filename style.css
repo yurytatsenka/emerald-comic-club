@@ -54,3 +54,5 @@ body.frames-mode .foot button{font-size:14px}
 .series-nav a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap;padding:10px 12px;border-radius:8px}
 .series-nav a[aria-current="page"]{color:var(--gold);background:#162d3b}
 .series-nav a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+@media(max-width:480px){.series-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;overflow:visible}.series-nav a{text-align:center;white-space:normal}}

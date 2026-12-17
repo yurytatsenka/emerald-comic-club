@@ -1,17 +1,22 @@
 'use strict';
 const byId=id=>document.getElementById(id);
-const episode=SUPER_EPISODES.find(e=>String(e.id)===new URLSearchParams(location.search).get('episode'))||SUPER_EPISODES[0];
+const daily=document.body.dataset.series==='daily-comics';
+const seriesSlug=daily?'daily-comics':'super-ordinary';
+const seriesTitle=daily?'Daily Comics':'Super Ordinary';
+const episodeList=daily?DAILY_EPISODES:SUPER_EPISODES;
+const episode=episodeList.find(e=>String(e.id)===new URLSearchParams(location.search).get('episode'))||episodeList[0];
 const frames=episode.frames;
 let current=0,selected=frames[0].en?frames[0]:null,restoring=false;
-const key='super-ordinary-episode-'+episode.id+'-position';
-const ratingKey='super-ordinary-episode-'+episode.id+'-rating';
+const key=seriesSlug+'-episode-'+episode.id+'-position';
+const ratingKey=seriesSlug+'-episode-'+episode.id+'-rating';
 const host=byId('superFrames');
-const hrefFor=id=>'./super-ordinary.html?episode='+id;
+const hrefFor=id=>'./'+seriesSlug+'.html?episode='+id;
 const title=byId('episodeTitle');title.textContent=episode.title;
 byId('episodeMeta').textContent=episode.level+' · '+episode.minutes+' мин · '+frames.length+' кадров';
-document.title=episode.title+' · Super Ordinary';
-for(const ep of SUPER_EPISODES){const a=document.createElement('a');a.href=hrefFor(ep.id);if(ep.id===episode.id)a.setAttribute('aria-current','page');const s=document.createElement('span');s.textContent='Эпизод '+ep.id+' · '+ep.minutes+' мин';a.append(s,document.createTextNode(ep.title));byId('episodePicker').append(a)}
-const other=SUPER_EPISODES.find(e=>e.id===episode.id+1)||SUPER_EPISODES[0];byId('otherEpisode').href=hrefFor(other.id);byId('otherEpisode').textContent='Читать: '+other.title;
+document.title=episode.title+' · '+seriesTitle;
+for(const ep of episodeList){const a=document.createElement('a');a.href=hrefFor(ep.id);if(ep.id===episode.id)a.setAttribute('aria-current','page');const s=document.createElement('span');s.textContent='Эпизод '+ep.id+' · '+ep.minutes+' мин';a.append(s,document.createTextNode(ep.title));byId('episodePicker').append(a)}
+if(episodeList.length>1){const other=episodeList.find(e=>e.id===episode.id+1)||episodeList[0];byId('otherEpisode').href=hrefFor(other.id);byId('otherEpisode').textContent='Читать: '+other.title;}
+else{byId('episodePicker').hidden=true;byId('otherEpisode').hidden=true;}
 try{current=Math.max(0,Math.min(frames.length-1,Number(localStorage.getItem(key))||0));selected=frames[current].en?frames[current]:null}catch{}
 function update(){
   byId('adultCounter').textContent='Кадр '+(current+1)+' / '+frames.length;
@@ -33,6 +38,11 @@ function setLanguage(b,f,on){b.setAttribute('aria-pressed',String(on));b.lang=on
 for(const [i,f] of frames.entries()){
   const card=document.createElement('article');card.className='super-frame';card.dataset.index=i;card.style.aspectRatio=episode.ratio;card.setAttribute('aria-label','Кадр '+(i+1));
   const img=document.createElement('img');img.className='super-art';img.src=episode.image;img.alt=f.alt;img.style.width=episode.columns*100+'%';img.style.height=episode.rows*100+'%';img.style.left=-(i%episode.columns)*100+'%';img.style.top=-Math.floor(i/episode.columns)*100+'%';card.append(img);
+  if(f.caption){
+    const t=document.createElement('button');t.type='button';t.className='frame-caption';t.textContent=f.caption.en;t.lang='en';t.setAttribute('aria-pressed','false');
+    t.onclick=()=>{const on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',String(on));t.textContent=on?f.caption.ru:f.caption.en;t.lang=on?'ru':'en';};
+    card.append(t);
+  }
   if(f.en){
     const b=document.createElement('button');b.type='button';b.className='speech';b.style.setProperty('--tail',f.tail+'%');
     for(const prop of ['left','width','height','top'])if(f[prop]!=null)b.style.setProperty('--'+prop,f[prop]+'%');
@@ -51,7 +61,7 @@ if('ResizeObserver'in window)new ResizeObserver(refit).observe(host);
 document.addEventListener('keydown',e=>{if(e.key==='Tab')document.documentElement.classList.add('keyboard-nav')});
 document.addEventListener('pointerdown',()=>document.documentElement.classList.remove('keyboard-nav'),{passive:true});
 byId('adultPrev').onclick=()=>go(current-1);byId('adultNext').onclick=()=>go(current+1);
-byId('restart').onclick=()=>{for(const [i,card] of [...host.children].entries()){const b=card.querySelector('.speech');if(b)setLanguage(b,frames[i],false)}go(0)};
+byId('restart').onclick=()=>{for(const [i,card] of [...host.children].entries()){const b=card.querySelector('.speech');if(b)setLanguage(b,frames[i],false);const t=card.querySelector('.frame-caption');if(t){t.lang='en';t.textContent=frames[i].caption.en;t.setAttribute('aria-pressed','false')}}go(0)};
 byId('adultSpeak').onclick=()=>{if(!selected)return;if(!('speechSynthesis'in window)){alert('Озвучивание недоступно в этом браузере.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(selected.en);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)};
 window.addEventListener('scroll',()=>{if(restoring)return;let best=current,max=0;const bottom=innerHeight-byId('adultNav').offsetHeight;for(const el of host.children){const r=el.getBoundingClientRect(),visible=Math.max(0,Math.min(r.bottom,bottom)-Math.max(0,r.top));if(visible>max){max=visible;best=Number(el.dataset.index)}}if(best!==current){current=best;selected=frames[current].en?frames[current]:null;update()}},{passive:true});
 let rating=null;
