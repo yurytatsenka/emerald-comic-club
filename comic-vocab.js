@@ -2,6 +2,13 @@
 // A deliberately curated context glossary; English and Russian are stored locally.
 (() => {
  const entries = [
+ ['steal','красть','stole'],
+ ['cape','плащ','cape'],
+ ['return it','вернуть это','return it'],
+ ['by tomorrow','до завтра','by tomorrow'],
+ ['name the thief','назвать имя вора','name the thief'],
+ ['thief','вор','thief'],
+ ['that was quick','вот это скорость; как быстро','that was quick'],
  ['thanks for coming in','спасибо, что пришли','thanks for coming in'],
  ['tell me about yourself','расскажите о себе','tell me about yourself'],
  ['greatest weakness','самая большая слабость','greatest weakness'],
@@ -195,4 +202,5 @@
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
  persist();
 })();
+
 

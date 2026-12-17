@@ -53,24 +53,63 @@ main{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 .vocab-row button{min-width:43px;min-height:43px;padding:6px 9px;font-size:16px}
 .vocab-row button.is-saved{color:var(--gold);border-color:var(--gold)}
 .vocab-empty{color:var(--muted);line-height:1.5;padding:16px 0}
-@media(max-width:760px){#vocabDialog{position:fixed;margin:auto 0 0;bottom:0;width:100%;max-width:none;border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));max-height:80dvh}.adult-controls{align-items:flex-start}.adult-controls button{min-height:40px;line-height:1.1;padding:8px}
+@media(max-width:760px){#vocabDialog{position:fixed;margin:auto 0 0;bottom:0;width:100%;max-width:none;border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));max-height:80dvh}.adult-controls{align-items:flex-start}.adult-controls button{min-height:40px;line-height:1.1;padding:8px}.adult-actions{gap:5px}#adultNav{gap:5px}#adultNav button{min-width:41px;padding:6px 9px}.progress strong{font-size:12px}}
+
+.vocab-tabs{grid-template-columns:1fr 1fr 1fr}
+.vocab-tabs button{font-size:12px;line-height:1.25;padding:8px 4px}
+#reviewCount,#dueCount{font-weight:700;font-variant-numeric:tabular-nums}
+#dueCount{color:var(--gold);font-size:11px}
+.review-card{background:#111e29;border:1px solid #3b505b;border-radius:13px;margin:12px 0;padding:22px 15px;text-align:center;min-height:142px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.review-label{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.08em}
+.review-prompt{font:600 clamp(22px,6vw,28px)/1.25 Georgia,serif;color:#f3e7cf;overflow-wrap:anywhere}
+.review-answer{font:500 19px/1.4 system-ui,sans-serif;color:#c6d4d7;border-top:1px solid #41515b;padding-top:15px;overflow-wrap:anywhere}
+.review-reveal{width:100%;background:var(--gold);border-color:var(--gold);color:#172530;font-weight:700}
+.review-ratings{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.review-ratings button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;line-height:1.15;min-height:60px;font-size:13px}
+.review-ratings button small{font-size:10px;color:var(--muted);letter-spacing:0;text-transform:none;font-weight:400}
+.review-ratings button:last-child{background:var(--gold);color:#182630;border-color:var(--gold);font-weight:700}
+.review-ratings button:last-child small{color:#2f444c}
+.review-context{color:var(--muted);font:13px/1.4 system-ui,sans-serif;text-align:center;margin:0 0 14px}
+.review-empty{padding:20px 0;text-align:center}
+.review-empty strong{display:block;font:600 23px Georgia,serif;color:var(--gold);margin:0 0 8px}
+.review-empty p{color:var(--muted);margin:5px 0 14px}
+#vocabDialog .vocab-row .review-due-date{font-size:11px;color:#b2c1c1}
+
+.episode-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 16px}
+.episode-picker a{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px solid #40545f;border-radius:10px;text-decoration:none;color:var(--ink);background:#172731;line-height:1.2;font-size:14px;min-height:52px}
+.episode-picker a span{color:var(--muted);font-size:11px}
+.episode-picker a[aria-current=page]{color:#191f21;background:var(--gold);border-color:var(--gold);font-weight:700}
+.episode-picker a[aria-current=page] span{color:#4b463d}
+.rating-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.rating-row button{margin:6px 0;font-size:16px}
+.rating-row button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#171d21}
+#ratingStatus{min-height:1.25em;font-size:13px}
+.end-link{display:inline-block;color:var(--gold);text-decoration:none;padding:12px;font-size:14px}
+.speech span{max-width:100%;overflow-wrap:normal}
 </style>
-<script defer src="./super-ordinary.js?v=1"></script>
-<script defer src="./comic-vocab.js?v=1"></script>
+<script defer src="./super-episodes.js?v=1"></script>
+<script defer src="./super-ordinary.js?v=2"></script>
+<script defer src="./comic-vocab.js?v=2"></script>
 </head>
 <body>
 <header>
 <nav class="series-nav" aria-label="Серии комиксов"><a href="./">Emerald Keeper</a><a href="./tbilisi.html">Tbilisi Paradox</a><a href="./super-ordinary.html" aria-current="page">Super Ordinary</a></nav>
 <small>Супергеройский ситком</small>
 <h1>Super Ordinary</h1>
-<h2 class="episode-title">The Job Interview</h2>
-<p class="meta">A2–B1 · 2 мин · 6 кадров</p>
+<nav class="episode-picker" id="episodePicker" aria-label="Выбор эпизода"></nav>
+<h2 class="episode-title" id="episodeTitle">The Job Interview</h2>
+<p class="meta" id="episodeMeta">A2–B1 · 2 мин · 6 кадров</p>
 <p>Нажми на облачко для перевода. Aa — слова и выражения.</p>
 <div class="episode-actions"><button id="openDictionary">Словарь <span id="vocabCount" aria-label="Слов сохранено">0</span></button><button id="openReview">Повторить <span id="dueCount">0</span></button></div>
 </header>
 <main>
 <div id="superFrames"></div>
-<div class="end"><h2>The end.</h2><p>Сохрани новые выражения и повтори их завтра.</p><button id="restart">Читать сначала</button></div>
+<div class="end">
+<h2>Как тебе шутка?</h2>
+<div class="rating-row" role="group" aria-label="Оценить историю"><button id="funny" aria-pressed="false">😂 Смешно</button><button id="notFunny" aria-pressed="false">😐 Так себе</button></div>
+<p id="ratingStatus" aria-live="polite"></p>
+<button id="restart">Читать сначала</button><a id="otherEpisode" class="end-link" href="./super-ordinary.html?episode=1">Другой эпизод</a>
+</div>
 </main>
 <div id="adultNav" class="frame-nav">
 <button id="adultPrev" aria-label="Предыдущий кадр">‹</button>
@@ -87,3 +126,4 @@ main{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 
 </body>
 </html>
+
