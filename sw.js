@@ -1,10 +1,10 @@
-const CACHE = 'emerald-comic-v12';
+const CACHE = 'emerald-comic-v13';
 // Cache exactly the URLs the pages request, including their ?v= query.
 // When a page bumps a ?v= version, update it here and bump CACHE.
 const FILES = [
   // Shared
   './', './style.css', './manifest.webmanifest', './icon-192.png', './icon-512.png',
-  './comic-vocab.js?v=3',
+  './comic-vocab.js?v=4',
   // Children's series
   './index.html', './chapters.js', './app.js', './chapter-1.png', './chapter-2.png',
   // The Tbilisi Paradox
@@ -13,7 +13,8 @@ const FILES = [
   // Super Ordinary and Daily Comics (shared reader: super-ordinary.js)
   './super-ordinary.js?v=3',
   './super-ordinary.html', './super-episodes.js?v=1', './super-01.webp', './super-02.webp',
-  './daily-comics.html', './daily-episodes.js?v=1', './daily-01.webp'
+  './daily-comics.html', './daily-episodes.js?v=2',
+  './daily-01.webp', './daily-02.webp', './daily-03.webp'
 ];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting()));

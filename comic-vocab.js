@@ -62,6 +62,25 @@
   ['find','находить, отыскать','find her'],
   ['forget','забывать','forget her'],
   ['before','прежде чем','before you'],
+  // Daily Comics: The Broken Window
+  ['whose','чей','whose'],
+  ['break (broke)','разбить (разбил)','broke'],
+  ['fix','чинить, ремонтировать','fix it'],
+  ['honest','честный','honest'],
+  ['All done.','Готово.','all done'],
+  ["That's … , please.",'С вас … (о цене)',"that's sixty dollars, please"],
+  ["…, aren't you?",'…, не так ли? (разделительный вопрос)',"aren't you"],
+  ['I\'ve never seen him before.','Впервые его вижу.','never seen him before'],
+  ['need','нуждаться; нужно','needed'],
+  // Daily Comics: Don't Forget!
+  ["so you don't forget",'чтобы ты не забыл',"so you don't forget"],
+  ['never forget anything','никогда ничего не забывать','never forget anything'],
+  ['remind somebody of something','напоминать кому-то о чём-то','remind me of'],
+  ["can't remember",'не могу вспомнить',"can't remember"],
+  ['be afraid to do something','бояться что-то сделать','afraid to'],
+  ['What was it for?','Для чего это было? Зачем?','what was the x for'],
+  ['too scared to','слишком напуган, чтобы','too scared to'],
+  ['come home early','приходить домой пораньше','come home early'],
  ];
  const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim();
  const id=s=>norm(s);
